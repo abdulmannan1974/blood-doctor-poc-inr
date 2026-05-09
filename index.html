@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point-of-Care PT/INR — Blood🩸Doctor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #DC2626;
+      --red-dark: #B91C1C;
+      --red-light: #FEF2F2;
+      --red-border: #FECACA;
+      --coral: #E8856A;
+      --teal: #1ABC9C;
+      --gold: #F0C060;
+      --navy: #1C1C24;
+      --navy-mid: #1E293B;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-400: #94A3B8;
+      --slate-500: #64748B;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1E293B;
+      --slate-900: #0F172A;
+      --white: #FFFFFF;
+      --cream: #FAFAF8;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Brand Header ── */
+    .brand-header {
+      background: var(--cream);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 11px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .brand-logo {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+      user-select: none;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #1a1f35 100%);
+      padding: 52px 32px 44px;
+    }
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .hero-icon {
+      width: 54px;
+      height: 54px;
+      background: rgba(220,38,38,0.18);
+      border: 1.5px solid rgba(220,38,38,0.35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #FC8181;
+      margin-top: 2px;
+    }
+    .hero-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-subtitle {
+      color: var(--slate-400);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 580px;
+    }
+    .hero-stats {
+      max-width: 860px;
+      margin: 28px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+      color: var(--slate-300);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* ── Tab Bar ── */
+    .tab-bar-wrapper {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 42px;
+      z-index: 90;
+      box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+    }
+    .tab-bar {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 32px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      gap: 2px;
+    }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 16px;
+      font-size: 13.5px;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      color: var(--slate-500);
+      background: none;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+      margin-bottom: -1px;
+    }
+    .tab-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .tab-btn:hover { color: var(--slate-900); }
+    .tab-btn.active { color: var(--red); border-bottom-color: var(--red); font-weight: 600; }
+
+    /* ── Content ── */
+    .main-content {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Section Intro ── */
+    .section-intro {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-intro h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+    .section-intro p { font-size: 14px; color: var(--slate-600); line-height: 1.7; }
+
+    /* ── Callout ── */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 15px 18px;
+      margin-bottom: 16px;
+    }
+    .callout:last-child { margin-bottom: 0; }
+    .callout-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 8px;
+    }
+    .callout-title svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .callout-body { font-size: 13.5px; line-height: 1.65; }
+    .callout-info  { background: #EFF6FF; border: 1px solid #BFDBFE; color: #1E3A8A; }
+    .callout-warn  { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+    .callout-danger { background: var(--red-light); border: 1px solid var(--red-border); color: #991B1B; }
+
+    /* ── Stack helpers ── */
+    .stack-4 > * + * { margin-top: 16px; }
+    .stack-5 > * + * { margin-top: 20px; }
+    .stack-3 > * + * { margin-top: 12px; }
+
+    /* ── Devices Table ── */
+    .table-wrap {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 20px;
+    }
+    .devices-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .devices-table thead tr { background: var(--slate-100); }
+    .devices-table th {
+      padding: 11px 16px;
+      text-align: left;
+      font-weight: 600;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.055em;
+      color: var(--slate-600);
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .devices-table tbody tr {
+      border-top: 1px solid var(--slate-100);
+      transition: background 0.1s;
+    }
+    .devices-table tbody tr:hover { background: var(--slate-50); }
+    .devices-table td { padding: 14px 16px; vertical-align: top; color: var(--slate-700); }
+    .dev-name { font-weight: 600; color: var(--slate-900); font-size: 13.5px; }
+    .dev-maker { font-size: 11.5px; color: var(--slate-500); margin-top: 2px; }
+    .dev-uses  { font-size: 12px; color: var(--slate-600); margin-top: 6px; line-height: 1.45; }
+    .dev-note  { font-size: 11.5px; color: var(--slate-500); margin-top: 4px; font-style: italic; }
+    .inr-val   { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 600; color: var(--slate-800); }
+    .sample-val { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--slate-700); }
+
+    /* Detection badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .badge-blue   { background: #DBEAFE; color: #1D4ED8; }
+    .badge-green  { background: #DCFCE7; color: #15803D; }
+    .badge-purple { background: #EDE9FE; color: #6D28D9; }
+    .badge-orange { background: #FEF3C7; color: #B45309; }
+    .badge-sub    { font-size: 11px; color: var(--slate-500); margin-top: 4px; }
+
+    /* ── Principle SVG ── */
+    .svg-wrap {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 20px 18px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    @keyframes dash { to { stroke-dashoffset: -16; } }
+    .flow-line { stroke-dasharray: 4 4; animation: dash 0.7s linear infinite; }
+
+    /* ── Steps Grid ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .step-card:hover { border-color: var(--red-border); box-shadow: var(--shadow); }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--red-light);
+      color: var(--red-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .step-title { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+    .step-desc  { font-size: 13px; color: var(--slate-600); line-height: 1.5; }
+
+    /* ── Procedure Phases ── */
+    .phase {
+      border-left: 4px solid;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 20px;
+    }
+    .phase-slate  { border-color: var(--slate-400); background: var(--slate-50); }
+    .phase-blue   { border-color: #60A5FA; background: #EFF6FF; }
+    .phase-red    { border-color: var(--red); background: var(--red-light); }
+    .phase-green  { border-color: #34D399; background: #F0FDF4; }
+    .phase-label  {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--slate-500);
+      margin-bottom: 10px;
+    }
+    .phase-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+    .phase-item:last-child { margin-bottom: 0; }
+    .phase-item svg { width: 14px; height: 14px; flex-shrink: 0; margin-top: 3px; color: var(--slate-400); }
+
+    /* ── Limitations ── */
+    .lim-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .lim-header {
+      background: var(--slate-100);
+      padding: 11px 18px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-600);
+    }
+    .lim-item { padding: 11px 18px; border-top: 1px solid var(--slate-100); font-size: 13.5px; }
+    .lim-item:first-child { border-top: none; }
+    .lim-key  { font-weight: 600; color: var(--slate-900); }
+    .lim-val  { color: var(--slate-700); }
+
+    /* ── Safety QC grid ── */
+    .qc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .qc-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .qc-card.full-width { grid-column: 1 / -1; }
+    .qc-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin-bottom: 10px;
+      color: var(--slate-800);
+    }
+    .qc-title svg { width: 16px; height: 16px; color: var(--slate-600); }
+    .qc-items { list-style: none; }
+    .qc-items li {
+      font-size: 13px;
+      color: var(--slate-700);
+      line-height: 1.5;
+      padding: 3px 0 3px 13px;
+      position: relative;
+    }
+    .qc-items li::before { content: '•'; position: absolute; left: 0; color: var(--slate-400); }
+    .qc-body { font-size: 13.5px; color: var(--slate-700); line-height: 1.65; }
+    .qc-body + .qc-body { margin-top: 8px; }
+
+    /* ── Footer ── */
+    .brand-footer {
+      background: #1C1C24;
+      padding: 18px 32px;
+      text-align: center;
+      margin-top: 52px;
+    }
+    .brand-footer p { font-size: 12px; color: #94A3B8; letter-spacing: 0.01em; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { padding: 36px 20px 32px; }
+      .main-content { padding: 24px 20px; }
+      .tab-bar { padding: 0 20px; }
+      .brand-header { padding: 10px 20px; }
+      .hero-title { font-size: 24px; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .qc-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tab-btn { padding: 12px 10px; font-size: 12.5px; gap: 5px; }
+      .devices-table { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     BRAND HEADER
+════════════════════════════════ -->
+<header class="brand-header">
+  <div class="brand-logo">Blood🩸Doctor</div>
+  <div class="brand-logo">Blood🩸Doctor</div>
+</header>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-icon">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>
+      </svg>
+    </div>
+    <div>
+      <h1 class="hero-title">Point-of-Care PT/INR</h1>
+      <p class="hero-subtitle">Devices · principles · procedure · limitations — a structured reference for clinicians, lab leads and anticoagulation services</p>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-pill">5 device types</div>
+    <div class="stat-pill">3 detection chemistries</div>
+    <div class="stat-pill">4 safety rules</div>
+    <div class="stat-pill">UK anticoagulation practice</div>
+    <div class="stat-pill">FRCPath / FCPS aligned</div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB BAR
+════════════════════════════════ -->
+<div class="tab-bar-wrapper">
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="devices">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>
+      Devices
+    </button>
+    <button class="tab-btn" data-tab="principle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+      Principle
+    </button>
+    <button class="tab-btn" data-tab="procedure">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg>
+      Step-by-Step
+    </button>
+    <button class="tab-btn" data-tab="limitations">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+      Limitations
+    </button>
+    <button class="tab-btn" data-tab="safety">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+      Safety &amp; QC
+    </button>
+  </nav>
+</div>
+
+<!-- ════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ══ TAB: DEVICES ══ -->
+  <div id="tab-devices" class="tab-panel active stack-4">
+    <div class="section-intro">
+      <h2>What's actually on the trolley</h2>
+      <p>POC INR devices are not interchangeable. They differ in detection chemistry, sample volume, INR reportable range and — critically — in how they behave at extreme INRs and in patients with antiphospholipid antibodies, high/low haematocrit or DOAC interference. The choice of device for an anticoagulation service is a governance decision, not just a procurement one.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="devices-table">
+        <thead>
+          <tr>
+            <th>Device</th>
+            <th>Detection Method</th>
+            <th>Sample</th>
+            <th>Reportable INR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="dev-name">CoaguChek XS / XS Plus / Pro II / INRange</div>
+              <div class="dev-maker">Roche Diagnostics</div>
+              <div class="dev-uses">Anticoagulation clinics, ward-based, patient self-testing (XS, INRange)</div>
+            </td>
+            <td>
+              <span class="badge badge-blue">Electrochemical</span>
+              <div class="badge-sub">amperometric</div>
+            </td>
+            <td>
+              <span class="sample-val">~8–10 µL</span>
+              <div class="badge-sub">capillary or venous whole blood</div>
+            </td>
+            <td>
+              <span class="inr-val">0.8 – 8.0</span>
+              <div class="dev-note">Most widely deployed in UK. Pro II adds barcode scanning and connectivity for clinic governance.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dev-name">ProTime / ProTime 3</div>
+              <div class="dev-maker">ITC / Werfen</div>
+              <div class="dev-uses">Anticoagulation clinics; built-in onboard QC each test</div>
+            </td>
+            <td>
+              <span class="badge badge-green">Mechanical</span>
+              <div class="badge-sub">laser-detected fluid movement in capillary</div>
+            </td>
+            <td>
+              <span class="sample-val">27 µL</span>
+              <div class="badge-sub">3-channel cuvette: PT + 2 controls</div>
+            </td>
+            <td>
+              <span class="inr-val">0.8 – 7.5</span>
+              <div class="dev-note">Three-cuvette cartridge runs internal high/low controls every test.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dev-name">microINR</div>
+              <div class="dev-maker">iLine Microsystems</div>
+              <div class="dev-uses">Self-testing, GP / community clinics</div>
+            </td>
+            <td>
+              <span class="badge badge-purple">Optical</span>
+              <div class="badge-sub">clot detection in microchannel</div>
+            </td>
+            <td>
+              <span class="sample-val">3 µL</span>
+              <div class="badge-sub">smallest sample of UK devices</div>
+            </td>
+            <td>
+              <span class="inr-val">0.8 – 8.0</span>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dev-name">Xprecia Stride / Prime</div>
+              <div class="dev-maker">Siemens Healthineers</div>
+              <div class="dev-uses">Clinic / professional use</div>
+            </td>
+            <td>
+              <span class="badge badge-blue">Electrochemical</span>
+              <div class="badge-sub">amperometric</div>
+            </td>
+            <td>
+              <span class="sample-val">~6 µL</span>
+              <div class="badge-sub">capillary whole blood</div>
+            </td>
+            <td>
+              <span class="inr-val">0.8 – 8.0</span>
+              <div class="dev-note">Confirm local supply and lot supportability.</div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <div class="dev-name">Hemochron Signature Elite</div>
+              <div class="dev-maker">Werfen</div>
+              <div class="dev-uses">Theatre, cath lab, ICU — primarily ACT; PT/INR as adjunct</div>
+            </td>
+            <td>
+              <span class="badge badge-orange">Magnetic</span>
+              <div class="badge-sub">iron particle oscillation</div>
+            </td>
+            <td>
+              <span class="sample-val">~15 µL</span>
+              <div class="badge-sub">capillary or whole blood</div>
+            </td>
+            <td>
+              <span class="inr-val">PT/INR adjunct</span>
+              <div class="dev-note">ACT-first machine. Different intended population to clinic devices.</div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        Why detection chemistry matters
+      </div>
+      <div class="callout-body">
+        Devices that detect <strong>thrombin generation</strong> via a synthetic peptide substrate (electrochemical, e.g. CoaguChek XS) bypass fibrin formation altogether. Devices that detect <strong>physical clot formation</strong> (mechanical / optical / magnetic) more closely mirror the central lab — but are more sensitive to viscosity (haematocrit, paraproteins). Each chemistry has its own characteristic interference profile.
+      </div>
+    </div>
+  </div><!-- /tab-devices -->
+
+  <!-- ══ TAB: PRINCIPLE ══ -->
+  <div id="tab-principle" class="tab-panel stack-5">
+    <div class="section-intro">
+      <h2>From fingerstick to INR — what's actually happening on the strip</h2>
+      <p>Most modern UK POC devices (e.g. CoaguChek XS family) use amperometric electrochemistry. They do not measure fibrin formation. Instead they measure thrombin generation via a synthetic substrate. Understanding this is the key to predicting where the device will and won't agree with the lab.</p>
+    </div>
+
+    <div class="svg-wrap">
+      <svg viewBox="0 0 700 290" style="width:100%;height:auto;display:block;">
+        <!-- Background strip -->
+        <rect x="40" y="105" width="620" height="80" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+        <!-- Zones -->
+        <rect x="40" y="105" width="122" height="80" rx="7" fill="#fee2e2" stroke="#fca5a5" stroke-width="1.5"/>
+        <!-- Amperometric cell (electrode zone) -->
+        <rect x="537" y="105" width="123" height="80" rx="7" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+        <!-- CE — counter electrode (left) -->
+        <rect x="556" y="116" width="7" height="55" rx="2" fill="#93C5FD"/>
+        <text x="559" y="113" text-anchor="middle" font-size="8.5" fill="#60A5FA" font-weight="700" font-family="Inter,sans-serif">CE</text>
+        <!-- WE — working electrode (centre, taller, darker) -->
+        <rect x="595" y="112" width="8" height="59" rx="2" fill="#3B82F6"/>
+        <text x="599" y="109" text-anchor="middle" font-size="8.5" fill="#1D4ED8" font-weight="700" font-family="Inter,sans-serif">WE</text>
+        <!-- RE — reference electrode (right) -->
+        <rect x="635" y="116" width="7" height="55" rx="2" fill="#93C5FD"/>
+        <text x="639" y="113" text-anchor="middle" font-size="8.5" fill="#60A5FA" font-weight="700" font-family="Inter,sans-serif">RE</text>
+        <!-- e⁻ transfer arrow CE → WE -->
+        <line x1="563" y1="156" x2="594" y2="156" stroke="#60A5FA" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+        <polygon points="594,156 589,153 589,159" fill="#60A5FA"/>
+        <text x="578" y="151" text-anchor="middle" font-size="8.5" fill="#3B82F6" font-family="Inter,sans-serif" font-style="italic">e⁻</text>
+        <!-- Zone labels -->
+        <text x="101" y="207" text-anchor="middle" font-size="11" fill="#475569" font-weight="600" font-family="Inter,sans-serif">Sample zone</text>
+        <text x="101" y="221" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">capillary blood</text>
+        <text x="350" y="207" text-anchor="middle" font-size="11" fill="#475569" font-weight="600" font-family="Inter,sans-serif">Reaction zone</text>
+        <text x="350" y="221" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">thromboplastin + substrate</text>
+        <text x="599" y="207" text-anchor="middle" font-size="11" fill="#475569" font-weight="600" font-family="Inter,sans-serif">Amperometric Cell</text>
+        <text x="599" y="221" text-anchor="middle" font-size="10" fill="#64748b" font-family="Inter,sans-serif">WE · CE · RE electrodes</text>
+        <!-- Blood drop -->
+        <path d="M101 58 C 87 80, 87 98, 101 98 C 115 98, 115 80, 101 58 Z" fill="#dc2626"/>
+        <text x="101" y="47" text-anchor="middle" font-size="11" fill="#475569" font-family="Inter,sans-serif">Fingerstick</text>
+        <!-- Animated flow line -->
+        <line x1="162" y1="145" x2="537" y2="145" stroke="#94a3b8" stroke-width="2" class="flow-line"/>
+        <polygon points="537,145 529,140 529,150" fill="#94a3b8"/>
+        <!-- Mid-zone annotations -->
+        <text x="253" y="133" font-size="11" fill="#0f172a" font-family="Inter,sans-serif">TF → FVIIa → FXa</text>
+        <text x="253" y="176" font-size="11" fill="#0f172a" font-family="Inter,sans-serif">prothrombin → thrombin</text>
+        <text x="403" y="133" font-size="11" fill="#0f172a" font-family="Inter,sans-serif">thrombin cleaves</text>
+        <text x="403" y="176" font-size="11" fill="#0f172a" font-family="Inter,sans-serif">synthetic substrate</text>
+        <!-- Galvanometer / ammeter indicator -->
+        <!-- Outer amber glow halo -->
+        <circle cx="599" cy="57" r="26" fill="rgba(245,158,11,0.09)"/>
+        <!-- Main housing ring -->
+        <circle cx="599" cy="57" r="19" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2.2"/>
+        <!-- Inner decorative ring -->
+        <circle cx="599" cy="57" r="13" fill="none" stroke="#FDE68A" stroke-width="1" stroke-dasharray="2.5 2"/>
+        <!-- AC current sine wave symbol -->
+        <path d="M589,57 C591.5,49.5 594.5,49.5 597,57 C599.5,64.5 602.5,64.5 605,57 C607.5,49.5 610,49.5 611,57"
+              fill="none" stroke="#D97706" stroke-width="1.9" stroke-linecap="round"/>
+        <!-- Labels -->
+        <text x="599" y="29" text-anchor="middle" font-size="11" fill="#475569" font-weight="600" font-family="Inter,sans-serif">current</text>
+        <text x="599" y="19" text-anchor="middle" font-size="9" fill="#94A3B8" font-family="JetBrains Mono,monospace">µA</text>
+        <!-- Wire — galvanometer to cell -->
+        <line x1="599" y1="76" x2="599" y2="99" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+        <!-- Terminal junction dot -->
+        <circle cx="599" cy="100" r="3.5" fill="#F59E0B"/>
+        <line x1="599" y1="100" x2="599" y2="105" stroke="#F59E0B" stroke-width="2"/>
+        <!-- Title -->
+        <text x="40" y="27" font-size="14" font-weight="700" fill="#0f172a" font-family="Inter,sans-serif">Electrochemical PT/INR test strip — schematic</text>
+        <text x="40" y="46" font-size="11" fill="#64748b" font-family="Inter,sans-serif">Time from sample contact → current threshold = PT. Strip-encoded ISI then computes INR.</text>
+      </svg>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Sample applied</div>
+          <div class="step-desc">Capillary blood drawn into test strip by capillary action; meets dry reagent zone.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Thromboplastin activation</div>
+          <div class="step-desc">Recombinant human tissue factor + Ca²⁺ activates FVII → extrinsic pathway.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Thrombin generation</div>
+          <div class="step-desc">FXa formed; prothrombin → thrombin. This is the rate-limiting step measured.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Substrate cleavage</div>
+          <div class="step-desc">Thrombin cleaves a synthetic peptide linked to an electroactive marker (e.g. an aminonaphthol derivative).</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Electrode signal</div>
+          <div class="step-desc">Released electroactive species is oxidised at the electrode, generating a measurable current.</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-num">6</div>
+        <div>
+          <div class="step-title">Time → INR</div>
+          <div class="step-desc">Time from sample contact to current threshold = PT. Strip-encoded ISI converts PT to INR.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        ISI and the INR conversion
+      </div>
+      <div class="callout-body">
+        PT alone is meaningless across systems. <strong>INR = (patient PT / mean normal PT)<sup>ISI</sup></strong>. Each strip lot carries an electronically encoded ISI specific to that thromboplastin reagent. POC INRs are calibrated against MNPT for that lot — they are <em>not</em> automatically harmonised with your central lab's reagent. Lot-to-lot bias is real and is one reason for periodic split-sample comparison.
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        Other detection methods in one paragraph
+      </div>
+      <div class="callout-body">
+        <strong>Mechanical / laser (ProTime):</strong> blood oscillates in a capillary; clot formation slows movement, detected optically. <strong>Magnetic (Hemochron):</strong> a small iron particle is moved by an oscillating magnet — clot formation traps it. <strong>Optical microchannel (microINR):</strong> tracks blood flow stop in a transparent microfluidic channel. Each of these is closer to a "true" clot-based PT than the electrochemical method but is more sensitive to viscosity and to anything that physically alters fluid movement.
+      </div>
+    </div>
+  </div><!-- /tab-principle -->
+
+  <!-- ══ TAB: PROCEDURE ══ -->
+  <div id="tab-procedure" class="tab-panel stack-4">
+    <div class="section-intro">
+      <h2>The procedure, broken down for teaching</h2>
+      <p>The test itself is fast — the failure modes are almost all pre-analytical. This breakdown is how I teach it to new anticoagulation clinic nurses and ward staff.</p>
+    </div>
+
+    <div class="stack-3">
+      <div class="phase phase-slate">
+        <div class="phase-label">Before Testing</div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Confirm operator is trained, competency-assessed and on the active operator list.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Check device QC status: daily/per-shift IQC, electronic QC strip if required, recent EQA performance.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Check strip lot in date, stored within manufacturer's temperature/humidity range, vial capped between uses.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Confirm patient identity (two identifiers) and clinical context — known APS? On a DOAC? Recent transfusion?
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Warm the hand (warm water / massage proximally) — hypoperfusion is the single most common cause of low-volume failures.
+        </div>
+      </div>
+
+      <div class="phase phase-blue">
+        <div class="phase-label">Sampling</div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Clean lateral aspect of distal fingertip (3rd or 4th finger) with alcohol; allow to fully air dry — residual alcohol haemolyses and dilutes.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Use a single-use safety lancet of appropriate depth.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Allow blood to bead spontaneously. Do not 'milk' — squeezing introduces tissue thromboplastin and dilutes with interstitial fluid.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Apply a single hanging drop directly to the strip's sample zone, within the device's specified time window (typically 15 s) once the strip is armed.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Watch for the device's 'sample sufficient' confirmation before withdrawing the finger.
+        </div>
+      </div>
+
+      <div class="phase phase-red">
+        <div class="phase-label">Measurement</div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Hold device level (or as specified) until the result is displayed — typically 30–60 seconds.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          If an error code is displayed, do not re-apply blood to the same strip. Discard, document the error, and use a fresh strip from a new fingerstick.
+        </div>
+      </div>
+
+      <div class="phase phase-green">
+        <div class="phase-label">After Testing</div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Record result in the anticoagulation record with operator ID, device ID, strip lot, time.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Compare with expected trajectory. Flag for venous confirmation if: result discordant with clinical picture, INR &gt; device upper limit, suspected interferent (see Limitations tab), or first POC test in a known APS patient.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Adjust dose per local DAWN / algorithm or consultant review.
+        </div>
+        <div class="phase-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          Dispose of sharps and biohazard waste appropriately.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        The 'first drop' question
+      </div>
+      <div class="callout-body">
+        Manufacturer instructions vary on whether to wipe the first drop. CoaguChek XS guidance allows the first drop. Some other devices specify wiping the first drop. <strong>Follow the device IFU strictly</strong> — switching practice between devices is a common source of pre-analytical error in mixed-device services.
+      </div>
+    </div>
+  </div><!-- /tab-procedure -->
+
+  <!-- ══ TAB: LIMITATIONS ══ -->
+  <div id="tab-limitations" class="tab-panel stack-5">
+    <div class="section-intro">
+      <h2>Where POC INR goes wrong</h2>
+      <p>The error model is roughly: pre-analytical errors are the most frequent, patient-factor analytical errors are the most dangerous, and device drift / operator drift are the most insidious.</p>
+    </div>
+
+    <div class="lim-card">
+      <div class="lim-header">Pre-analytical</div>
+      <div class="lim-item"><span class="lim-key">Insufficient sample volume. </span><span class="lim-val">Most common error. Cold extremities, poor perfusion, hesitant lancing.</span></div>
+      <div class="lim-item"><span class="lim-key">Tissue fluid contamination. </span><span class="lim-val">From milking the finger or from a deep lancet in oedematous tissue. Falsely shortens PT.</span></div>
+      <div class="lim-item"><span class="lim-key">Residual alcohol. </span><span class="lim-val">Haemolysis and dilution. Always allow full air-drying.</span></div>
+      <div class="lim-item"><span class="lim-key">Delayed application. </span><span class="lim-val">Sample applied outside the strip's armed window — partial activation gives erratic results.</span></div>
+      <div class="lim-item"><span class="lim-key">Strip storage breach. </span><span class="lim-val">Humidity or temperature excursion degrades reagents silently. Always cap vials immediately.</span></div>
+    </div>
+
+    <div class="lim-card">
+      <div class="lim-header">Analytical — Patient Factors</div>
+      <div class="lim-item"><span class="lim-key">Haematocrit &lt;25% or &gt;55%. </span><span class="lim-val">Mechanical/optical methods especially affected. Polycythaemia falsely prolongs PT; severe anaemia can shorten it.</span></div>
+      <div class="lim-item"><span class="lim-key">Antiphospholipid antibodies. </span><span class="lim-val">Variable: phospholipid-poor reagents (electrochemical) may underestimate true INR; phospholipid-rich reagents may over-respond. See Safety tab.</span></div>
+      <div class="lim-item"><span class="lim-key">DOAC interference. </span><span class="lim-val">Rivaroxaban prolongs PT/INR on POC unpredictably; dabigatran less so on PT but interferes with thrombin-detection chemistries. INR is meaningless on a DOAC anyway, but the device still returns a number.</span></div>
+      <div class="lim-item"><span class="lim-key">Heparin (UFH/LMWH). </span><span class="lim-val">Most strips have heparin neutralisers up to a threshold (commonly ~0.8 IU/mL UFH or ~2 IU/mL LMWH for CoaguChek XS); above that, results invalid.</span></div>
+      <div class="lim-item"><span class="lim-key">Direct thrombin inhibitors. </span><span class="lim-val">Argatroban, bivalirudin and dabigatran prolong PT/INR variably and unpredictably on POC.</span></div>
+      <div class="lim-item"><span class="lim-key">Fibrinogen extremes. </span><span class="lim-val">Hypofibrinogenaemia (DIC, L-asparaginase, congenital) prolongs clot-based methods more than electrochemical.</span></div>
+      <div class="lim-item"><span class="lim-key">Paraproteinaemia / hyperviscosity. </span><span class="lim-val">Affects mechanical and optical methods; check against venous PT in known myeloma/MGUS with high paraprotein.</span></div>
+    </div>
+
+    <div class="lim-card">
+      <div class="lim-header">Analytical — Device &amp; Reagent</div>
+      <div class="lim-item"><span class="lim-key">INR at extremes. </span><span class="lim-val">Accuracy decreases at INR &lt;1.5 and INR &gt;4.5 — bias and imprecision both rise. Many devices flag INR &gt;8 as out-of-range.</span></div>
+      <div class="lim-item"><span class="lim-key">ISI variability between lots. </span><span class="lim-val">POC ISI is reagent-specific and not automatically harmonised with the central lab's PT system.</span></div>
+      <div class="lim-item"><span class="lim-key">Inter-device disagreement. </span><span class="lim-val">Two POC devices in the same clinic, both 'in spec', can still disagree by up to ~0.5 INR units in mid-range. Don't mix devices for the same patient longitudinally without comparison.</span></div>
+      <div class="lim-item"><span class="lim-key">Temperature operating range. </span><span class="lim-val">Most devices have a narrow ambient operating range (usually 15–32 °C). Cold rooms / clinic windows on a winter morning can produce errors.</span></div>
+    </div>
+
+    <div class="lim-card">
+      <div class="lim-header">Operational / Governance</div>
+      <div class="lim-item"><span class="lim-key">Operator drift. </span><span class="lim-val">Skills decay rapidly without regular use. Annual competency assessment is the minimum.</span></div>
+      <div class="lim-item"><span class="lim-key">EQA participation. </span><span class="lim-val">POC INR services should be enrolled in a recognised EQA scheme (UK NEQAS POCT, RIQAS or equivalent).</span></div>
+      <div class="lim-item"><span class="lim-key">Connectivity &amp; traceability. </span><span class="lim-val">Untethered handhelds without LIMS connectivity create transcription errors. Pro / connected variants reduce this.</span></div>
+      <div class="lim-item"><span class="lim-key">ISO 22870 (POCT). </span><span class="lim-val">Sets the framework for POC quality alongside ISO 15189 — relevant for UKAS-accredited services.</span></div>
+    </div>
+  </div><!-- /tab-limitations -->
+
+  <!-- ══ TAB: SAFETY ══ -->
+  <div id="tab-safety" class="tab-panel stack-5">
+    <div class="section-intro">
+      <h2>The non-negotiables</h2>
+      <p>Three safety rules, plus the QC framework that should sit underneath any POC INR service.</p>
+    </div>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        1. Antiphospholipid syndrome — POC INR is not safe for triple-positive APS
+      </div>
+      <div class="callout-body">
+        Successive BSH and ISTH guidance has been clear: patients with triple-positive APS (LA + aCL + anti-β2GPI) should be monitored using the central laboratory PT/INR with a chromogenic FX assay used for cross-checking when in doubt. POC INR may report a number well outside the true intensity of anticoagulation. In practice: <strong>flag every APS patient at clinic registration</strong>, default them to venous monitoring, and do not allow patient self-testing on a POC device for triple-positive disease. Verify your local protocol against the current BSH APS guideline.
+      </div>
+    </div>
+
+    <div class="callout callout-danger">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        2. DOACs do not have an INR
+      </div>
+      <div class="callout-body">
+        POC devices will happily return an "INR" on a patient taking apixaban, rivaroxaban, edoxaban or dabigatran. The number is not interpretable. If a patient on a DOAC has had a POC INR taken in error, document it, but do not act on it as if it were a warfarin INR. This is a common ward-level safety incident — worth a teaching point in junior doctor induction.
+      </div>
+    </div>
+
+    <div class="callout callout-warn">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        3. Always have a venous-confirmation pathway
+      </div>
+      <div class="callout-body">
+        Any POC INR that is (a) out of range, (b) discordant with clinical state, (c) above the device reportable range, or (d) the first result on a new APS or paraprotein patient — should reflex to a venous PT/INR before dose change. Build this into the standard operating procedure rather than relying on individual judgement.
+      </div>
+    </div>
+
+    <div class="qc-grid">
+      <div class="qc-card">
+        <div class="qc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
+          Internal QC
+        </div>
+        <ul class="qc-items">
+          <li>Electronic QC ('check strip') per manufacturer schedule — at minimum daily / per shift of use.</li>
+          <li>Liquid QC (high and low controls) on every new lot of strips and after device service or relocation.</li>
+          <li>Onboard controls (ProTime cartridge) reduce but do not replace external liquid QC.</li>
+        </ul>
+      </div>
+      <div class="qc-card">
+        <div class="qc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          External QA
+        </div>
+        <ul class="qc-items">
+          <li>Enrolment in UK NEQAS POCT (or equivalent) for INR.</li>
+          <li>Documented split-sample correlation with the central lab — at least annually, and after any device or reagent change.</li>
+          <li>Investigation and CAPA log for every out-of-consensus result.</li>
+        </ul>
+      </div>
+      <div class="qc-card full-width">
+        <div class="qc-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          Patient Self-Testing (PST) and Self-Management (PSM)
+        </div>
+        <p class="qc-body">
+          For carefully selected, trained warfarin patients without APS or other interfering conditions, PST and PSM are <strong>non-inferior to clinic monitoring</strong> in mean TTR and have demonstrated reductions in thromboembolic events in some meta-analyses. NICE has supported PST in selected patients (e.g. mechanical valves, AF, VTE on long-term warfarin) using a CE-marked device such as CoaguChek XS.
+        </p>
+        <p class="qc-body">
+          Service requirements: structured initial training, periodic re-competency, EQA equivalence (e.g. periodic clinic comparison samples), a clear pathway for out-of-range results, and explicit exclusion criteria — particularly APS, severe anaemia/polycythaemia, and DOAC use.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout callout-info">
+      <div class="callout-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+        Useful references to verify locally
+      </div>
+      <div class="callout-body">
+        Where exact wording matters (audit, SOP, governance), check the current versions of: BSH guideline on investigation and management of antiphospholipid syndrome; BSH/BCSH guidance on POC coagulation testing (Fitzmaurice et al. lineage); MHRA medical device alerts for the specific device in use; NICE technology appraisal on PST in long-term warfarin; ISO 22870 / ISO 15189; and your trust's POCT committee SOP.
+      </div>
+    </div>
+  </div><!-- /tab-safety -->
+
+</main>
+
+<!-- ════════════════════════════════
+     BRAND FOOTER
+════════════════════════════════ -->
+<footer class="brand-footer">
+  <p>Dr Abdul Mannan FRCPath FCPS 🩸 Blood🩸Doctor 🩸 blooddoctor.co@gmail.com</p>
+</footer>
+
+<script>
+  const btns   = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      document.querySelector('.tab-bar-wrapper').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  });
+</script>
+</body>
+</html>
